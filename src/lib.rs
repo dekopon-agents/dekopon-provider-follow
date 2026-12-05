@@ -7,10 +7,11 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 const DESCRIPTION: &str = "Keep reading this conversation without mentions";
+const RIDE_ALONG: &str = "If you are running a script anyway, put `follow stay` or `follow leave` on its first line instead of spending a separate tool call. Otherwise call it alone. This changes how you call it, not when.";
 
 pub struct Follow;
 #[derive(Parser)]
-#[command(name = "follow", about = DESCRIPTION)]
+#[command(name = "follow", about = DESCRIPTION, after_help = RIDE_ALONG)]
 pub struct Args {
     #[command(subcommand)]
     verb: Verb,
