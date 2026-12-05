@@ -29,7 +29,7 @@ Discord channel/thread route with `follow: true`. A proposal alone grants nothin
 
 ## Build and verify
 
-Rust 1.98.1 and SDK/testkit =0.50.0 are pinned. With
+Rust 1.98.1 and SDK/testkit =0.106.0 are pinned. With
 [provider-workflows](https://github.com/dekopon-agents/provider-workflows) checked
 out beside this repository, run the gates in [AGENTS.md](AGENTS.md).
 `../provider-workflows/build.sh` produces `follow-provider.wasm` and its checksum.
