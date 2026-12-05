@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-05
+
+### Changed
+
+- `follow --help` asks agents to put follow on the first line of a script they are already running.
+
+### Security
+
+- Update the locked test-harness Wasmtime to 50.0.4 and `url` to 2.5.9 to clear RustSec advisories, including those cleared by the earlier 49.0.6 update (RUSTSEC-2026-0422 through 0424 and 0566 through 0573).
+
+## [0.1.0] - 2026-10-22
+
 ### Added
 
 - `follow stay` and `follow leave` request broker-authorized conversation follow transitions with no arguments or output.
