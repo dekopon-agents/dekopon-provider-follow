@@ -126,6 +126,8 @@ fn native_help_uses_consistent_clap_usage_and_descriptions() {
     assert!(root.contains(<Follow as Provider>::DESCRIPTION));
     assert!(root.contains("Usage: follow <COMMAND>"));
     assert!(root.contains("Commands:"));
+    assert!(root.contains("answer once"));
+    assert!(root.contains("`follow leave` before the final reply"));
     for (verb, description) in [
         ("stay", <Stay as Capability>::DESCRIPTION),
         ("leave", <Leave as Capability>::DESCRIPTION),
