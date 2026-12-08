@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-07
+
+### Changed
+
+- `follow --help` carries when to stay and leave, so a deployment no longer needs a gateway-wide prompt for it.
+
+### Security
+
+- Update `serde_json` to 1.0.157 to clear RUSTSEC-2026-0649 and RUSTSEC-2026-0650.
+
 ## [0.1.1] - 2026-12-05
 
 ### Changed
