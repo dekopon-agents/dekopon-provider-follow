@@ -128,6 +128,12 @@ fn native_help_uses_consistent_clap_usage_and_descriptions() {
     assert!(root.contains("Commands:"));
     assert!(root.contains("answer once"));
     assert!(root.contains("`follow leave` before the final reply"));
+    assert!(
+        root.split_whitespace().collect::<Vec<_>>().join(" ").contains(
+            "In a group DM you are one of the participants: on your first reply in a thread, run `follow stay` in the same script, unless someone asks for a single answer."
+        )
+    );
+    assert!(root.len() < 2048);
     for (verb, description) in [
         ("stay", <Stay as Capability>::DESCRIPTION),
         ("leave", <Leave as Capability>::DESCRIPTION),
