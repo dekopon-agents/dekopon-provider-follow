@@ -36,7 +36,7 @@ out beside this repository, run the gates in [AGENTS.md](AGENTS.md).
 
 ## Release
 
-Version 0.1.2 is prepared for the owner's release after merge. The owner runs the
+Version 0.1.3 is prepared for the owner's release after merge. The owner runs the
 `cut-release` workflow; the tag-triggered shared workflow publishes the component.
 No release is created by opening this PR.
 
