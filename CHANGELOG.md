@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-15
+
+### Changed
+
+- Release builds are size-optimized: the component is about a third smaller, with no behavior change.
+
 ## [0.1.3] - 2026-12-08
 
 ### Changed
