@@ -38,7 +38,7 @@ symbols) come from `[profile.release]` in `Cargo.toml`.
 
 ## Release
 
-Version 0.1.3 is prepared for the owner's release after merge. The owner runs the
+Version 0.1.4 is prepared for the owner's release after merge. The owner runs the
 `cut-release` workflow; the tag-triggered shared workflow publishes the component.
 No release is created by opening this PR.
 
