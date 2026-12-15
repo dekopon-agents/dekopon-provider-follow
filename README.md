@@ -33,6 +33,8 @@ Rust 1.98.1 and SDK/testkit =0.106.0 are pinned. With
 [provider-workflows](https://github.com/dekopon-agents/provider-workflows) checked
 out beside this repository, run the gates in [AGENTS.md](AGENTS.md).
 `../provider-workflows/build.sh` produces `follow-provider.wasm` and its checksum.
+The size options (fat LTO, `opt-level = "z"`, `panic = "abort"`, stripped
+symbols) come from `[profile.release]` in `Cargo.toml`.
 
 ## Release
 
