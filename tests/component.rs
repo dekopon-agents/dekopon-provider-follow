@@ -128,11 +128,14 @@ fn native_help_uses_consistent_clap_usage_and_descriptions() {
     assert!(root.contains("Commands:"));
     assert!(root.contains("answer once"));
     assert!(root.contains("`follow leave` before the final reply"));
-    assert!(
-        root.split_whitespace().collect::<Vec<_>>().join(" ").contains(
-            "In a group DM you are one of the participants: on your first reply in a thread, run `follow stay` in the same script, unless someone asks for a single answer."
-        )
-    );
+    let prose = root.split_whitespace().collect::<Vec<_>>().join(" ");
+    assert!(prose.contains(
+        "Prefer to follow: on your first reply in a thread or group DM, run `follow stay` in the same script, unless you're told the question is one-shot or asked for a single answer."
+    ));
+    assert!(!prose.contains("a new message alone is no reason to stay"));
+    assert!(prose.contains("Honor a request to stop following."));
+    assert!(prose.contains("While following, reply only when it helps."));
+    assert!(prose.contains("put `follow stay` or `follow leave` on its first line"));
     assert!(root.len() < 2048);
     for (verb, description) in [
         ("stay", <Stay as Capability>::DESCRIPTION),
