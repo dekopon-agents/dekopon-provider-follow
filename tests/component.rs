@@ -133,6 +133,8 @@ fn native_help_uses_consistent_clap_usage_and_descriptions() {
         "Prefer to follow: on your first reply in a thread or group DM, run `follow stay` in the same script, unless you're told the question is one-shot or asked for a single answer."
     ));
     assert!(!prose.contains("a new message alone is no reason to stay"));
+    assert!(prose.contains("Elsewhere, run `follow stay` only when asked."));
+    assert!(!prose.contains("when staying would help"));
     assert!(prose.contains("Honor a request to stop following."));
     assert!(prose.contains("While following, reply only when it helps."));
     assert!(prose.contains("put `follow stay` or `follow leave` on its first line"));
