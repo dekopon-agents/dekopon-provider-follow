@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-22
+
+### Changed
+
+- `follow --help` tells the agent to prefer following: on its first reply in a thread or group DM it runs `follow stay`, unless it was asked for a single answer. Elsewhere it follows only when asked.
+
 ## [0.1.4] - 2026-12-15
 
 ### Changed
