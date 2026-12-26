@@ -126,18 +126,22 @@ fn native_help_uses_consistent_clap_usage_and_descriptions() {
     assert!(root.contains(<Follow as Provider>::DESCRIPTION));
     assert!(root.contains("Usage: follow <COMMAND>"));
     assert!(root.contains("Commands:"));
-    assert!(root.contains("answer once"));
-    assert!(root.contains("`follow leave` before the final reply"));
     let prose = root.split_whitespace().collect::<Vec<_>>().join(" ");
-    assert!(prose.contains(
-        "Prefer to follow: on your first reply in a thread or group DM, run `follow stay` in the same script, unless you're told the question is one-shot or asked for a single answer."
-    ));
-    assert!(!prose.contains("a new message alone is no reason to stay"));
-    assert!(prose.contains("Elsewhere, run `follow stay` only when asked."));
-    assert!(!prose.contains("when staying would help"));
-    assert!(prose.contains("Honor a request to stop following."));
-    assert!(prose.contains("While following, reply only when it helps."));
-    assert!(prose.contains("put `follow stay` or `follow leave` on its first line"));
+    for sentence in [
+        "You follow a Slack thread or group chat by yourself once you've answered there: everybody's replies reach you untagged for 24 hours, renewed by each reply of yours.",
+        "When they clearly want one answer and no more, or ask you to stop following, run `follow leave` before that answer, even if it needs no other command.",
+        "`follow stay` is for coming back after a `leave`, and for a place you don't follow by yourself, when somebody asks for it.",
+        "While following, answer what carries on your work and stay silent otherwise.",
+    ] {
+        assert!(prose.contains(sentence), "missing: {sentence}");
+    }
+    for gone in [
+        "Prefer to follow",
+        "on your first reply",
+        "on its first line",
+    ] {
+        assert!(!prose.contains(gone), "still there: {gone}");
+    }
     assert!(root.len() < 2048);
     for (verb, description) in [
         ("stay", <Stay as Capability>::DESCRIPTION),

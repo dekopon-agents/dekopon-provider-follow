@@ -7,7 +7,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 const DESCRIPTION: &str = "Keep reading this conversation without mentions";
-const POLICY: &str = "Prefer to follow: on your first reply in a thread or group DM, run `follow stay` in the same script, unless you're told the question is one-shot or asked for a single answer. Elsewhere, run `follow stay` only when asked. Honor a request to answer once: in a private Slack thread, run `follow leave` before the final reply. Honor a request to stop following. While following, reply only when it helps. If you are running a script anyway, put `follow stay` or `follow leave` on its first line instead of spending a separate tool call; otherwise call it alone.";
+const POLICY: &str = "You follow a Slack thread or group chat by yourself once you've answered there: everybody's replies reach you untagged for 24 hours, renewed by each reply of yours. When they clearly want one answer and no more, or ask you to stop following, run `follow leave` before that answer, even if it needs no other command. `follow stay` is for coming back after a `leave`, and for a place you don't follow by yourself, when somebody asks for it. While following, answer what carries on your work and stay silent otherwise.";
 
 pub struct Follow;
 #[derive(Parser)]
