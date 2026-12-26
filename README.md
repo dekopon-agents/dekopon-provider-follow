@@ -38,8 +38,7 @@ symbols) come from `[profile.release]` in `Cargo.toml`.
 
 ## Release
 
-Version 0.1.5 is prepared for the owner's release after merge. The owner runs the
-`cut-release` workflow; the tag-triggered shared workflow publishes the component.
-No release is created by opening this PR.
+The `Release from main` workflow releases a commit on `main` as the next version; the
+tag-triggered shared workflow publishes the component.
 
 Licensed under MIT OR Apache-2.0.
