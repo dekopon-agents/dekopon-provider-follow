@@ -6,16 +6,16 @@ use dekopon_provider_sdk::{
 use dekopon_provider_sdk_testkit::{Harness, conformance};
 use serde_json::{Map, json};
 
-fn component() -> std::path::PathBuf {
-    std::env::var_os("DEKOPON_PROVIDER_COMPONENT")
-        .expect("DEKOPON_PROVIDER_COMPONENT must name the freshly built component")
-        .into()
+const COMPONENT_REQUIRED: &str = "DEKOPON_PROVIDER_COMPONENT must name the freshly built component";
+
+fn component() -> Option<std::path::PathBuf> {
+    std::env::var_os("DEKOPON_PROVIDER_COMPONENT").map(Into::into)
 }
 
 #[test]
 fn built_manifest_declares_only_closed_empty_stay_and_leave()
 -> Result<(), Box<dyn std::error::Error>> {
-    conformance::<Follow>(component())?;
+    conformance::<Follow>(component().expect(COMPONENT_REQUIRED))?;
     let manifest = provider::manifest::<Follow>()?;
     assert_eq!(manifest.command_words, ["follow"]);
     assert_eq!(
@@ -48,6 +48,7 @@ fn built_manifest_declares_only_closed_empty_stay_and_leave()
 #[test]
 fn commands_propose_empty_inputs_and_built_capabilities_succeed_silently()
 -> Result<(), Box<dyn std::error::Error>> {
+    let component = component().expect(COMPONENT_REQUIRED);
     for verb in ["stay", "leave"] {
         let CommandRunOutcome::Proposed {
             capability,
@@ -63,7 +64,7 @@ fn commands_propose_empty_inputs_and_built_capabilities_succeed_silently()
         );
         assert_eq!(input, json!({}));
         assert!(secret_use.is_none());
-        let output = Harness::<Follow>::get(component()).call(capability.as_str(), input)?;
+        let output = Harness::<Follow>::get(&component).call(capability.as_str(), input)?;
         assert_eq!(output.status, 0);
         assert!(output.stdout.is_empty());
         assert!(output.stderr.is_empty());
@@ -90,8 +91,9 @@ fn native_commands_reject_extra_arguments_and_unknown_verbs() {
 
 #[test]
 fn built_capabilities_reject_nonempty_inputs() -> Result<(), Box<dyn std::error::Error>> {
+    let component = component().expect(COMPONENT_REQUIRED);
     for verb in ["stay", "leave"] {
-        let output = Harness::<Follow>::get(component()).call(
+        let output = Harness::<Follow>::get(&component).call(
             &format!("dekopon-provider-follow.{verb}"),
             json!({"channel":"elsewhere"}),
         )?;
