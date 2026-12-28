@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
+- Report missing follow components at each test call site (#18)
+
+## [0.2.0] - 2026-12-26
+
+- feat: follow help says the agent already follows, and when to leave (#17)
+- Release from main, without a pull request (#16)
+
 ## [0.1.5] - 2026-12-22
 
 ### Changed
