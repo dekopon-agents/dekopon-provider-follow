@@ -8,7 +8,7 @@ Anybody there can end it with `stop` by default, or with `mute` on Slack.
 ## Install
 
 1. Add `ghcr.io/dekopon-agents/provider-follow` [by digest](https://dekopon-agents.github.io/providers/ship/#install)
-   to your provider set in `providers.yaml`, then run
+   to `providers.yaml` alongside every provider you want to keep, then run
 
    ```sh
    dekopon-brokerd provider sync --provider-set providers.yaml --lock-file providers.lock.yaml --store store
@@ -41,8 +41,9 @@ Anybody there can end it with `stop` by default, or with `mute` on Slack.
 
    **Slack.** Use Socket Mode, with the scopes and events in this
    [app manifest](https://github.com/dekopon-agents/dekopon/blob/main/examples/slack/manifest.yaml).
-   Use the same `sessions` settings and a `channel` route with your Slack transport name, workspace ID
-   and channel ID. A channel route matches both the opening post and its threads.
+   Use the same `sessions` settings and a `channel` route with your Slack transport name.
+   Write the workspace and channel IDs in lowercase in both the route and the Cedar permit.
+   A channel route matches both the opening post and its threads.
 3. Map the sender under `principals` and keep the separate `agent.prompt` permit. Adapt one Follow permit
    to your principal, agent, transport and IDs. Use [`examples/follow.cedar`](examples/follow.cedar) for
    a Discord channel or [the Slack permit](https://github.com/dekopon-agents/dekopon/blob/main/examples/slack/follow.cedar)
