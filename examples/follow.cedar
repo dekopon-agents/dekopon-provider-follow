@@ -12,7 +12,7 @@ when {
     && context has transportKind && context.transportKind == "discord"
     && context has conversation
     && context.conversation.kind == "channel"
+    && context.conversation.id == "200"
     && context.conversation has container
     && context.conversation.container == "100"
-    && context.conversation.id == "200"
 };
