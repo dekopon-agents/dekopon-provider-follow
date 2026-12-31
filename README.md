@@ -20,8 +20,8 @@ Anybody there can end it with `stop` by default, or with `mute` on Slack.
    once. This grants no access.
 2. Set up the chat.
 
-   **Discord.** In Discord's developer portal, turn on the bot's **Message Content** intent. In your
-   gateway configuration, adapt these sections to your server, channel and agent.
+   **Discord.** In Discord's developer portal, turn on the bot's **Message Content** intent.
+   Set your channel ID and agent below and your server ID in Cedar.
 
    ```yaml
    transports:
@@ -30,8 +30,8 @@ Anybody there can end it with `stop` by default, or with `mute` on Slack.
        botTokenEnv: DISCORD_BOT_TOKEN
        messageContent: true
    routes:
-     - transport: discord
-       conversation: {kind: [channel], container: "100", ids: ["200"]}
+     /discord/discord/channel/team:
+       id: "200"
        agent: assistant
        memory: {mode: persistent}
    sessions:
@@ -41,9 +41,9 @@ Anybody there can end it with `stop` by default, or with `mute` on Slack.
 
    **Slack.** Use Socket Mode, with the scopes and events in this
    [app manifest](https://github.com/dekopon-agents/dekopon/blob/main/examples/slack/manifest.yaml).
-   Use the same `sessions` settings and a `channel` route with your Slack transport name.
-   Write the workspace and channel IDs in lowercase in both the route and the Cedar permit.
-   A channel route matches both the opening post and its threads.
+   Keep `sessions`. For transport `slack`, use folder `/slack/slack/channel/reviews` with `id: c01234567`.
+   Lowercase the channel ID in both files and the workspace ID in Cedar.
+   The folder routes the opening post and its threads.
 3. Map the sender under `principals` and keep the separate `agent.prompt` permit. Adapt one Follow permit
    to your principal, agent, transport and IDs. Use [`examples/follow.cedar`](examples/follow.cedar) for
    a Discord channel or [the Slack permit](https://github.com/dekopon-agents/dekopon/blob/main/examples/slack/follow.cedar)
@@ -58,7 +58,7 @@ Anybody there can end it with `stop` by default, or with `mute` on Slack.
    ```
 
    Both actions should appear only for the Discord channel or only for threads in the Slack channel.
-   Change the channel ID in a copy of the route and check again. Neither action should appear there.
+   In a copy, change only the folder's `id` and check again. Neither action should appear there.
 5. Mention the agent in the channel and ask it to follow. On Slack, continue in the thread.
 
 ## What it leaves open
